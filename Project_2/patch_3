@@ -1,0 +1,601 @@
+diff -ruN linux-5.4.86-orig/arch/x86/entry/syscalls/syscall_64.tbl linux-5.4.86-dev/arch/x86/entry/syscalls/syscall_64.tbl
+--- linux-5.4.86-orig/arch/x86/entry/syscalls/syscall_64.tbl	2020-12-30 10:51:48.000000000 +0000
++++ linux-5.4.86-dev/arch/x86/entry/syscalls/syscall_64.tbl	2023-05-06 19:15:18.773536589 +0000
+@@ -357,7 +357,8 @@
+ 433	common	fspick			__x64_sys_fspick
+ 434	common	pidfd_open		__x64_sys_pidfd_open
+ 435	common	clone3			__x64_sys_clone3/ptregs
+-
++436	common  slob_get_total_free_mem	__x64_sys_slob_get_total_free_mem
++437	common  slob_get_total_alloc_mem	__x64_sys_slob_get_total_alloc_mem
+ #
+ # x32-specific system call numbers start at 512 to avoid cache impact
+ # for native 64-bit operation. The __x32_compat_sys stubs are created
+diff -ruN linux-5.4.86-orig/certs/signing_key.pem linux-5.4.86-dev/certs/signing_key.pem
+--- linux-5.4.86-orig/certs/signing_key.pem	1970-01-01 00:00:00.000000000 +0000
++++ linux-5.4.86-dev/certs/signing_key.pem	2023-05-06 18:18:11.181032401 +0000
+@@ -0,0 +1,83 @@
++-----BEGIN PRIVATE KEY-----
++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
++OyvrO2Vnz/IShloFIXONf1MNGf7TnUs=
++-----END PRIVATE KEY-----
++-----BEGIN CERTIFICATE-----
++MIIFSTCCAzGgAwIBAgIUAqqN1x2hi/yzi4/yyPPb0Hw3kYIwDQYJKoZIhvcNAQEN
++BQAwLjEsMCoGA1UEAwwjQnVpbGQgdGltZSBhdXRvZ2VuZXJhdGVkIGtlcm5lbCBr
++ZXkwIBcNMjMwNTA2MTgxODExWhgPMjEyMzA0MTIxODE4MTFaMC4xLDAqBgNVBAMM
++I0J1aWxkIHRpbWUgYXV0b2dlbmVyYXRlZCBrZXJuZWwga2V5MIICIjANBgkqhkiG
++9w0BAQEFAAOCAg8AMIICCgKCAgEAuS3kpZpSP4uT8EF+6a9Lhs82oh5kuQ1jdBRc
++04kXFdc3Z991ntn9SO9r8zZZoUI+C/0Hx6uIlCOYUvkFpVJMiDWWM2acK9fQ/OLU
++busMy4EFP9UaZphhpJIQ7d1bfh/jRZdVd1KItQiAe1jK0CZ3JIvshm00bIm/2P8U
++Yg14ylDbGgkQlLEYJwDRfZaHyPbpIBLhV4JOHif0GOvjiwGpjL+EJkzG8VVfgoaR
++TeJ83WlB72K2/ICViPdKnkp/lWCE1UHpHeRHdbYJdT+y/1PD+sa8AmvhwjHN0NOT
++MRhqHptO2ks4YjcdlUmQa4SRcrKGN/0XfSxVKc18REQUxqAFRxA81kDn5xWCNYrR
++xCeptUclnCGv6a9NhxLsbzu8rkcxam6P0ENkOFyhbNkHOU0Zt6rokcGF+vbWRC0U
++gjz0B1dfwxp3y3OHa+FmHrw2+80RReUN4zal00l9EVjpPQwoZAvS6ONNTWaB1Cfr
++i9X8PxWFeA3h3ZdNxDH5DZ1ydQDf77mujnavcnXPV87qChCyhrvm6Fa+DKyMrb14
++IsmtJVnhgBHcTmKKyEkrFsgcsQ1ftuCSOFj+Wiky8xtvxfZ8iEHzcEdNyPadw8Vn
++R6wE8oQp4U01mKbm+QUoDNtSqcdVANhuZiaPjgJ5PiqL2ghbZ2jLvqABg9+oCjBP
++Nmvy6EECAwEAAaNdMFswDAYDVR0TAQH/BAIwADALBgNVHQ8EBAMCB4AwHQYDVR0O
++BBYEFC9ZLoEeSzOyYotL2tbRwcNG3BP3MB8GA1UdIwQYMBaAFC9ZLoEeSzOyYotL
++2tbRwcNG3BP3MA0GCSqGSIb3DQEBDQUAA4ICAQAkS61h0ZBQEntDMC7KrAJv84su
++xbwnToYP6ng/kCuZ6VIOWPPa6G244K1muwnOr6QhPXG1kinSwjTLTtG3iWgFHP+w
++L/lera/SemKAL1tLtqFsuY1m00evPPfSFih3TffPF/4umtG7X3oA6TkwRG7oznWt
++jibcifYCZ3okRSqC4m1vrflp3bfEOH48DplpTNUA8bk/ZseKazYT0XDrwtq9xzZq
++WivkG2HF7n0KPqj+icU5vvibzzvmUOLmN+POv1PQSrFoNw+CwKiHasxiYQj1PjHh
++Mpzl7cmlel9gC+GBgu5l36MA7ryr26/RgR68EmfxahuqoRCnqkHEPjnB847UGNfS
++Ce3AalkN42pjym/ChcVaniI7ho8Ua4Er2e4zWZuKp2H8dJ+z706f8N0DI29Bc0FC
++smINAD6cE0Jh/Qh4GudekWfghroHYGX6aNDbBF0y8gzLJ7x2ItrbomN7qPruFPKt
+++5SBWVHW8qTkDqw5pSe81yFSH4Qgzq0O3OZVrmXWKzWhQP5jA8b5lX7oOqtB381J
++PuzfyQLd4mrWCkICxV4qjc7A2SFuDBNa08hjLXAlK9awYWdZwG9BWy7jfErtRAqn
++l2hHjtO+ZL7iyg+vj7NPAFhcfGa8Eo4T3tOUJYtSkZxpLHl8akLmU0ln0wbfOjk5
++o+/zzS6r5M6XDsJZuQ==
++-----END CERTIFICATE-----
+Binary files linux-5.4.86-orig/certs/signing_key.x509 and linux-5.4.86-dev/certs/signing_key.x509 differ
+diff -ruN linux-5.4.86-orig/certs/x509.genkey linux-5.4.86-dev/certs/x509.genkey
+--- linux-5.4.86-orig/certs/x509.genkey	1970-01-01 00:00:00.000000000 +0000
++++ linux-5.4.86-dev/certs/x509.genkey	2023-05-06 18:18:09.385026925 +0000
+@@ -0,0 +1,17 @@
++[ req ]
++default_bits = 4096
++distinguished_name = req_distinguished_name
++prompt = no
++string_mask = utf8only
++x509_extensions = myexts
++
++[ req_distinguished_name ]
++#O = Unspecified company
++CN = Build time autogenerated kernel key
++#emailAddress = unspecified.user@unspecified.company
++
++[ myexts ]
++basicConstraints=critical,CA:FALSE
++keyUsage=digitalSignature
++subjectKeyIdentifier=hash
++authorityKeyIdentifier=keyid
+diff -ruN linux-5.4.86-orig/include/linux/syscalls.h linux-5.4.86-dev/include/linux/syscalls.h
+--- linux-5.4.86-orig/include/linux/syscalls.h	2020-12-30 10:51:48.000000000 +0000
++++ linux-5.4.86-dev/include/linux/syscalls.h	2023-05-06 19:17:49.479392765 +0000
+@@ -1422,3 +1422,6 @@
+ 			    const struct old_timespec32 __user *timeout);
+ 
+ #endif
++
++asmlinkage long sys_slob_get_total_free_mem(void);
++asmlinkage long sys_slob_get_total_alloc_mem(void);
+diff -ruN linux-5.4.86-orig/Makefile linux-5.4.86-dev/Makefile
+--- linux-5.4.86-orig/Makefile	2020-12-30 10:51:48.000000000 +0000
++++ linux-5.4.86-dev/Makefile	2023-05-06 17:23:49.172659437 +0000
+@@ -2,7 +2,7 @@
+ VERSION = 5
+ PATCHLEVEL = 4
+ SUBLEVEL = 86
+-EXTRAVERSION =
++EXTRAVERSION = -dev
+ NAME = Kleptomaniac Octopus
+ 
+ # *DOCUMENTATION*
+diff -ruN linux-5.4.86-orig/mm/slob.c linux-5.4.86-dev/mm/slob.c
+--- linux-5.4.86-orig/mm/slob.c	2020-12-30 10:51:48.000000000 +0000
++++ linux-5.4.86-dev/mm/slob.c	2023-05-07 23:14:56.943412837 +0000
+@@ -1,4 +1,4 @@
+-// SPDX-License-Identifier: GPL-2.0
++//SPDX-License-Identifier: GPL-2.0
+ /*
+  * SLOB Allocator: Simple List Of Blocks
+  *
+@@ -70,10 +70,24 @@
+ #include <linux/kmemleak.h>
+ 
+ #include <trace/events/kmem.h>
+-
+ #include <linux/atomic.h>
+ 
+ #include "slab.h"
++
++#include <linux/syscalls.h>
++//#include <linux/linkage.h>
++
++//#define ORIGINAL
++
++//stat variables
++static int i=0;
++//find it in the slob_new_pages function
++static long mem_alloc = 0;
++//static long mem_free  = 0;
++//static long all_mem_alloc = 0;
++//static long all_mem_free = 0;
++
++
+ /*
+  * slob_block has a field 'units', which indicates size of block if +ve,
+  * or offset of next block if -ve (in SLOB_UNITs).
+@@ -96,6 +110,7 @@
+ /*
+  * All partially free slob pages go on these lists.
+  */
++
+ #define SLOB_BREAK1 256
+ #define SLOB_BREAK2 1024
+ static LIST_HEAD(free_slob_small);
+@@ -204,6 +219,8 @@
+ 
+ 	mod_node_page_state(page_pgdat(page), NR_SLAB_UNRECLAIMABLE,
+ 			    1 << order);
++
++	mem_alloc = mem_alloc + PAGE_SIZE;
+ 	return page_address(page);
+ }
+ 
+@@ -217,6 +234,8 @@
+ 	mod_node_page_state(page_pgdat(sp), NR_SLAB_UNRECLAIMABLE,
+ 			    -(1 << order));
+ 	__free_pages(sp, order);
++
++	mem_alloc = mem_alloc - PAGE_SIZE;
+ }
+ 
+ /*
+@@ -234,15 +253,22 @@
+  *         freelist, in this case @page_removed_from_list will be set to
+  *         true (set to false otherwise).
+  */
++
++
++#ifdef ORIGINAL
+ static void *slob_page_alloc(struct page *sp, size_t size, int align,
+ 			      int align_offset, bool *page_removed_from_list)
+ {
+-	slob_t *prev, *cur, *aligned = NULL;
++	
++
++	slob_t *cur,*prev, *aligned = NULL;
+ 	int delta = 0, units = SLOB_UNITS(size);
+ 
+ 	*page_removed_from_list = false;
++
+ 	for (prev = NULL, cur = sp->freelist; ; prev = cur, cur = slob_next(cur)) {
+ 		slobidx_t avail = slob_units(cur);
++ 
+ 
+ 		/*
+ 		 * 'aligned' will hold the address of the slob block so that the
+@@ -288,12 +314,16 @@
+ 				clear_slob_page_free(sp);
+ 				*page_removed_from_list = true;
+ 			}
++			//count the allocated memory
++			//mem_alloc = mem_alloc + slob_units(cur);
++
+ 			return cur;
+ 		}
+ 		if (slob_last(cur))
+ 			return NULL;
+ 	}
+ }
++ 
+ 
+ /*
+  * slob_alloc: entry point into the slob allocator.
+@@ -301,12 +331,17 @@
+ static void *slob_alloc(size_t size, gfp_t gfp, int align, int node,
+ 							int align_offset)
+ {
++		
++
+ 	struct page *sp;
++	slob_t *prev, *cur;
+ 	struct list_head *slob_list;
+ 	slob_t *b = NULL;
+ 	unsigned long flags;
+ 	bool _unused;
+ 
++
++
+ 	if (size < SLOB_BREAK1)
+ 		slob_list = &free_slob_small;
+ 	else if (size < SLOB_BREAK2)
+@@ -376,6 +411,295 @@
+ 	return b;
+ }
+ 
++#else
++/////////////////////////////////////////////////////////////////
++///////////////////// OUR FUNCTIONS /////////////////////////////
++////////////////////////////////////////////////////////////////
++
++
++static int find_best_fit_page(struct page *sp, size_t size, int align){
++
++
++	slob_t *prev, *curr, *aligned = NULL;
++	int delta = 0, units = SLOB_UNITS(size);
++	//best curr keeps track of the best best current fit
++	//best fit return value of the overall best fit in this page
++
++	slob_t *best_curr = NULL;
++	slobidx_t best_fit = 0;
++
++	for (prev = NULL, curr = sp->freelist; ; prev = curr, curr = slob_next(curr))
++	{
++		slobidx_t avail = slob_units(curr);
++
++		if(align){
++			aligned = (slob_t *)ALIGN((unsigned long)curr, align);
++			delta = aligned - curr;
++		}
++		if (avail >= units + delta && (best_curr == NULL || avail - (units + delta) < best_fit)){
++			best_curr = curr;
++			best_fit = avail - (units+delta);
++			if(best_fit == 0){
++				return 0;//exact fit => best fit! so stop the search
++			}	
++		}
++
++		if(slob_last(curr)){
++			if(best_curr != NULL){
++				return best_fit;//We found something :-)
++			}
++			else{
++				return -1;//Fail :-(
++			}
++		}
++	}
++}
++
++////////////////////////////////////////////////////////////////////////////
++
++static void *slob_page_alloc(struct page *sp, size_t size, int align)
++{
++	slob_t *prev, *cur, *aligned = NULL;
++	int delta = 0, units = SLOB_UNITS(size);
++	//new things
++	int best_delta =0;
++	slob_t *best_prev = NULL;
++	slob_t *best_cur = NULL; 
++	slob_t *best_aligned = NULL;
++	int best_fit = -1;
++	//bool first_block = true;
++	slobidx_t avail = 0;
++
++	//print	
++	if(i % 6000 == 0)
++	{
++		printk("slob_alloc : Request %d,\n", units);
++		printk("slob_alloc : Cardidate block size: ");
++	
++
++		for (prev = NULL, cur = sp->freelist; ; prev = cur, cur = slob_next(cur)) 
++		{
++			printk("%d ", slob_units(cur));
++			
++			if(slob_last(cur))
++				break;
++		}
++	}			
++	for (prev = NULL, cur = sp->freelist; ; prev = cur, cur = slob_next(cur)) 
++	{
++		/*
++		 * 'aligned' will hold the address of the slob block so that the
++		 * address 'aligned'+'align_offset' is aligned according to the
++		 * 'align' parameter. This is for kmalloc() which prepends the
++		 * allocated block with its size, so that the block itself is
++		 * aligned when needed.
++		 */
++
++		avail = slob_units(cur);
++        delta = 0;
++
++		if (align)
++		{
++			aligned = (slob_t *)(ALIGN((unsigned long)cur , align));
++			delta = aligned - cur;
++		}
++
++		//toumpano if, goes in to save the best fit
++		if (avail >= units + delta && (best_cur == NULL || avail - (units + delta) < best_fit)) 
++		{ 
++				best_prev = prev;
++				best_cur = cur;
++				best_aligned = aligned;
++				best_delta = delta; 
++				best_fit = avail - (units + delta);
++		}
++
++		//in this case we reached the last node and we will also check it for the best
++		if(slob_last(cur))
++		{
++			if(best_cur != NULL)
++			{
++				slob_t *best_next = NULL;
++				slobidx_t best_avail = slob_units(best_cur);
++
++
++		
++				//here we changed almost nothing from the original code
++				if (best_delta) 
++				{ /* need to fragment head to align? */
++					best_next = slob_next(best_cur);
++					set_slob(best_aligned, best_avail - best_delta, best_next);
++					set_slob(best_cur, best_delta, best_aligned);
++					best_prev = best_cur;
++					best_cur = best_aligned;
++					best_avail = slob_units(best_cur);
++				}
++
++				best_next = slob_next(best_cur);
++				if (best_avail == units) 
++				{ /* exact fit? unlink. */
++					if (best_prev)
++						set_slob(best_prev, slob_units(best_prev), best_next);
++					else
++						sp->freelist = best_next;
++				}
++				else 
++				{ /* fragment */
++					if (best_prev)
++						set_slob(best_prev, slob_units(best_prev), best_cur + units);
++					else
++						sp->freelist = best_cur + units;
++					set_slob(best_cur + units, best_avail - units, best_next);
++				}
++
++				sp->units -= units;
++				if (!sp->units) 
++				{
++					clear_slob_page_free(sp);
++				}
++
++				if(i % 6000 == 0)
++				{
++					printk("\nslob_alloc:Best Fit: %d", slob_units(best_cur));
++					i = 0;
++				}
++
++				//count the allocated memory
++				//mem_alloc = mem_alloc + slob_units(best_cur);
++
++				return best_cur;
++			}
++			if(i % 6000 == 0)	
++			{
++				printk("\nslob_alloc:Best Fit:None");
++				i = 0;
++			}
++			
++			return NULL;
++		}
++	}
++}
++
++////////////////////////////////////////////////////////////////
++
++/*
++ * slob_alloc: entry point into the slob allocator.
++ */
++static void *slob_alloc(size_t size, gfp_t gfp, int align, int node,
++							int align_offset)
++							
++{
++
++
++	struct page *sp;
++	struct list_head *slob_list;
++	slob_t *b = NULL;
++	unsigned long flags;
++	int curr_fit = -1;
++	int best_fit = -1;
++	struct page *best_fit_curr = NULL;
++	
++    i++;
++
++	//we will check all the pages to find the best fit,
++	//we initialize curr_fit with the fail value of the find_best_fit()
++	//in case no page serves our demand for memory
++	//bool _unused;
++	//int best_fit = -1;
++	
++
++	if (size < SLOB_BREAK1)
++		slob_list = &free_slob_small;
++	else if (size < SLOB_BREAK2)
++		slob_list = &free_slob_medium;
++	else
++		slob_list = &free_slob_large;
++
++	spin_lock_irqsave(&slob_lock, flags);
++	/* Iterate through each partially free page, try to find room */
++	list_for_each_entry(sp, slob_list, slab_list) 
++	{		
++		//curr_fit shows the one we checking
++		curr_fit = -1;
++
++
++#ifdef CONFIG_NUMA
++		/*
++		 * If there's a node specification, search for a partial
++		 * page with a matching node id in the freelist.
++		 */
++		if (node != NUMA_NO_NODE && page_to_nid(sp) != node)
++			continue;
++#endif
++		/* Enough room on this page? */
++		if (sp->units < SLOB_UNITS(size))
++			continue;
++			
++		//thats where we do all the searching
++		curr_fit = find_best_fit_page(sp,size,align); 
++		if(curr_fit == 0) 
++		{
++			//it fits perfectly
++			best_fit_curr = sp;
++			best_fit = 0;
++			break;
++		}
++		else if(curr_fit > 0 && (best_fit == -1 || curr_fit  < best_fit )) 
++		{
++			//best_fit == -1 indicates that it still
++			//has the initialization value in, so nothing changed
++			//curr_fit  < best_fit : thats the best we have so far
++			
++			best_fit_curr = sp;
++			best_fit = curr_fit;
++		}
++		continue;
++	
++
++	}
++
++		//block found 
++		if(best_fit >= 0)
++		{
++			b = slob_page_alloc(best_fit_curr, size ,align);
++		}
++
++
++		spin_unlock_irqrestore(&slob_lock, flags);
++
++	/* Not enough space: must allocate a new page */
++	if (!b) {
++		b = slob_new_pages(gfp & ~__GFP_ZERO, 0, node);
++		if (!b)
++			return NULL;
++		sp = virt_to_page(b);
++		__SetPageSlab(sp);
++
++		spin_lock_irqsave(&slob_lock, flags);
++		sp->units = SLOB_UNITS(PAGE_SIZE);
++		sp->freelist = b;
++		INIT_LIST_HEAD(&sp->slab_list);
++		set_slob(b, SLOB_UNITS(PAGE_SIZE), b + SLOB_UNITS(PAGE_SIZE));
++		set_slob_page_free(sp, slob_list);
++		b = slob_page_alloc(sp, size, align);
++		BUG_ON(!b);
++		spin_unlock_irqrestore(&slob_lock, flags);
++	}
++	if (unlikely(gfp & __GFP_ZERO))
++		memset(b, 0, size);
++	return b;
++}
++
++
++/////////////////////////////////////////////////////////////////
++///////////////////// OUR FUNCTIONS END /////////////////////////
++////////////////////////////////////////////////////////////////
++
++#endif
++
++
++
++
+ /*
+  * slob_free: entry point into the slob allocator.
+  */
+@@ -716,3 +1040,40 @@
+ {
+ 	slab_state = FULL;
+ }
++
++
++//////////////////////////////////////////
++//////////////// SYSCALLS /////////////////
++/////////////////////////////////////////
++
++SYSCALL_DEFINE0(slob_get_total_alloc_mem)
++{
++	return mem_alloc;
++}
++
++
++
++SYSCALL_DEFINE0(slob_get_total_free_mem)
++{
++	struct page *cur;
++	long total_free = 0;
++
++	list_for_each_entry(cur , &free_slob_large, slab_list)
++	{
++		total_free = total_free + cur->units;
++	}
++
++	list_for_each_entry(cur , &free_slob_medium, slab_list)
++	{
++		total_free = total_free + cur->units;	
++	
++	}
++
++	list_for_each_entry(cur , &free_slob_small, slab_list)
++	{
++		total_free = total_free + cur->units;	
++	
++	}
++
++	return total_free * SLOB_UNIT;
++}

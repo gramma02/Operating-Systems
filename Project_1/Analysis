@@ -1,0 +1,448 @@
+WE USED THE ANALIZER.C TO EXTRACT THE DATA WE WANTED.
+HERE ARE THE RESULTS AND THE EXPLANATIONS!
+
+
+##############################INTERACTIVE##############################################
+///////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////Spawn all the same time//////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////
+
+
+
+**************NO_FACTOR**************
+
+prccess (INT100:2) finished in 1135ms
+
+prccess (INT200:6) finished in 1454ms
+
+prccess (INT500:4) finished in 4059ms
+
+prccess (INT1000:3) finished in 4358ms
+
+prccess (INT600:5) finished in 5071ms
+
+prccess (INT800:7) finished in 5467ms
+
+Average Completion Time =  3590.666667
+
+
+
+
+***************FACTOR*****************
+
+prccess (INT100:2) finished in 1265ms
+
+prccess (INT200:6) finished in 1474ms
+
+prccess (INT500:4) finished in 3263ms
+
+prccess (INT600:5) finished in 4182ms
+
+prccess (INT1000:3) finished in 4739ms
+
+prccess (INT800:7) finished in 5058ms
+s
+Average Completion Time =  3330.166667
+
+
+
+
+***************BURST******************
+
+prccess (INT100:2) finished in 1135ms
+
+prccess (INT200:6) finished in 1454ms
+
+prccess (INT600:5) finished in 2260ms
+
+prccess (INT500:4) finished in 3101ms
+
+prccess (INT800:7) finished in 4801ms
+
+prccess (INT1000:3) finished in 5350ms
+
+prccess (INT2000:1) finished in 9607ms
+
+Average Completion Time =  3958.285714
+
+
+
+
+****************RR*******************
+prccess (INT100:2) finished in 1450ms
+
+prccess (INT200:6) finished in 1484ms
+
+prccess (INT500:4) finished in 2563ms
+
+prccess (INT600:5) finished in 3109ms
+
+prccess (INT1000:3) finished in 4875ms
+
+prccess (INT800:7) finished in 7691ms
+
+prccess (INT2000:1) finished in 7727ms
+
+Average Completion Time =  4128.428571
+
+
+//////////////////COMMENT//////////////////////
+Everything went out as expected!
+(As it happened in most cases)
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////| END |//////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+####################################COMPLEX##################################################
+
+
+**************NO_FACTOR**************
+
+prccess (INT100:1) finished in 858ms
+
+prccess (SPNR_INT200:5):(SPND_INT400:6) finished in 1260ms
+
+prccess (INT200:4) finished in 1267ms
+
+prccess (SPNR_INT200:5):(SPND_NON_1000:7) finished in 1280ms
+
+prccess (SPNR_INT200:5) finished in 1280ms
+
+prccess (INT300:3) finished in 1494ms
+
+prccess (INT500:2) finished in 1808ms
+
+Average Completion Time =  1321.000000
+
+
+
+***************FACTOR*****************
+
+prccess (INT100:1) finished in 650ms
+
+prccess (SPNR_INT200:5):(SPND_NON_1000:7) finished in 1090ms
+
+prccess (SPNR_INT200:5):(SPND_INT400:6) finished in 1114ms
+
+prccess (SPNR_INT200:5) finished in 1150ms
+
+prccess (INT200:4) finished in 1155ms
+
+prccess (INT500:2) finished in 1514ms
+
+prccess (INT300:3) finished in 1952ms
+
+Average Completion Time =  1232.142857
+
+
+
+***************BURST******************
+
+prccess (INT100:1) finished in 858ms
+
+prccess (SPNR_INT200:5):(SPND_INT400:6) finished in 1260ms
+
+prccess (INT200:4) finished in 1267ms
+
+prccess (SPNR_INT200:5):(SPND_NON_1000:7) finished in 1280ms
+
+prccess (SPNR_INT200:5) finished in 1280ms
+
+prccess (INT300:3) finished in 1494ms
+
+prccess (INT500:2) finished in 1808ms
+
+Average Completion Time =  1321.000000
+
+
+
+****************RR*******************
+
+prccess (INT100:1) finished in 1064ms
+
+prccess (SPNR_INT200:5):(SPND_NON_1000:7) finished in 1220ms
+
+prccess (SPNR_INT200:5):(SPND_INT400:6) finished in 1220ms
+
+prccess (SPNR_INT200:5) finished in 1220ms
+
+prccess (INT500:2) finished in 1571ms
+
+prccess (INT200:4) finished in 1792ms
+
+prccess (INT300:3) finished in 1917ms
+
+Average Completion Time =  1429.142857
+
+
+
+//////////////////COMMENT//////////////////////
+Everything worked as expected . This case shows
+a special interest as Exp_Burst and No_Factor_Goodness
+did perform in the exact same way witch is no big surprise 
+because the No_Factor_Goodness differs not much to the Exp_Burst
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////| A big process comes first |////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////
+#seed 9
+
+
+
+***************BURST******************
+
+prccess (Interactive3:4) finished in 1069ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1160ms
+
+prccess (Interactive2:3) finished in 1179ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 2013ms
+
+prccess (Interactive1:2) finished in 2026ms
+
+prccess (Spawner(non):5) finished in 2026ms
+
+prccess (BIG2000:1) finished in 6019ms
+
+Average Completion Time =  2213.142857
+
+
+
+
+***************GOODNESS*****************
+
+prccess (Interactive1:2) finished in 1078ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1155ms
+
+prccess (Interactive3:4) finished in 1157ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1331ms
+
+prccess (Interactive2:3) finished in 1338ms
+
+prccess (Spawner(non):5) finished in 1338ms
+
+prccess (BIG2000:1) finished in 5752ms
+
+Average Completion Time =  1878.428571
+
+
+
+****************RR*******************
+
+prccess (Interactive3:4) finished in 810ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1210ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1220ms
+
+prccess (Spawner(non):5) finished in 1220ms
+
+prccess (Interactive1:2) finished in 1322ms
+
+prccess (Interactive2:3) finished in 1588ms
+
+prccess (BIG2000:1) finished in 5778ms
+
+Average Completion Time =  1878.285714
+
+//////////////////COMMENT//////////////////////
+we added this "wierd" case to the report
+(where RR performs same with goodness)
+to show the impostance of the seed value
+witch simulates the randomness of a real
+system where worst case scenarios can happen 
+
+
+
+#seed 7
+
+
+
+****************RR*******************
+
+prccess (Interactive3:4) finished in 860ms
+
+prccess (Interactive1:2) finished in 1127ms
+
+prccess (Interactive2:3) finished in 1320ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1336ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1370ms
+
+prccess (Spawner(non):5) finished in 1380ms
+
+prccess (BIG2000:1) finished in 7504ms
+
+Average Completion Time =  2128.142857
+
+
+
+***************GOODNESS*****************
+
+prccess (Interactive3:4) finished in 813ms
+
+prccess (Interactive2:3) finished in 1273ms
+
+prccess (Interactive1:2) finished in 1386ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1409ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1430ms
+
+prccess (Spawner(non):5) finished in 1430ms
+
+prccess (BIG2000:1) finished in 6326ms
+
+Average Completion Time =  2009.571429
+
+
+
+***************BURST******************
+
+prccess (Interactive3:4) finished in 763ms
+
+prccess (Interactive2:3) finished in 1270ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1303ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1330ms
+
+prccess (Spawner(non):5) finished in 1337ms
+
+prccess (Interactive1:2) finished in 1338ms
+
+prccess (BIG2000:1) finished in 6665ms
+
+Average Completion Time =  2000.857143
+
+
+//////////////////COMMENT//////////////////////
+thats another kind of wierd case where Burst 
+and goodness performe kind of similar 
+in Average Time Completion
+
+
+
+#seed 1
+
+
+
+***************BURST******************
+
+prccess (Interactive3:4) finished in 780ms
+
+prccess (Interactive2:3) finished in 1332ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1332ms
+
+prccess (Interactive1:2) finished in 1346ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1587ms
+
+prccess (Spawner(non):5) finished in 1587ms
+
+prccess (BIG2000:1) finished in 8748ms
+
+Average Completion Time =  2387.428571
+
+
+
+***************GOODNESS*****************
+
+prccess (Interactive3:4) finished in 850ms
+
+prccess (Interactive2:3) finished in 1313ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1340ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1340ms
+
+prccess (Spawner(non):5) finished in 1340ms
+
+prccess (Interactive1:2) finished in 1559ms
+
+prccess (BIG2000:1) finished in 7765ms
+
+Average Completion Time =  2215.285714
+
+
+
+****************RR*******************
+
+prccess (Interactive1:2) finished in 1236ms
+
+prccess (Interactive3:4) finished in 1321ms
+
+prccess (Interactive2:3) finished in 1425ms
+
+prccess (Spawner(non):5):(Non-Interactive:7) finished in 1470ms
+
+prccess (Spawner(non):5):(Interactive4:6) finished in 1470ms
+
+prccess (Spawner(non):5) finished in 1470ms
+
+prccess (BIG2000:1) finished in 7384ms
+
+Average Completion Time =  2253.714286
+
+
+
+
+
+################################################EXPLANATIONS##############################################
+
+Κατ αρχας παρατηρουμε οτι οι και οι 3 αλγορυθμοι τοσο σε συνθετες εισοδους διεργασιων οσο και σε μονο
+αλληλεπιδραστικες σε γενικες γραμμες λειτουργουν εμφανως καλυτερα απο τον Round Robin
+οπως ηταν αναμενομενο. Οσον αφορα την μεταξυ τους συγκριση παρατηρειται οτικαλυτερη επιδωση παρουσιαζει
+αυτος που χρησιμοποιει το Goodness με τον παραγοντα max_waiting ανω οι αλλοιδυο παρουσιαζουν πολυ παρομοια
+συμπεριφορα οπως και ηταν αναμενομενο. Αξιζει να σημειωθει οτι σε τεστ μη αλληλεπιδραστικων εισοδων
+ολοι οι αλγορυθμοι εχουν ιδιες επιδωσεις καθως δεν υπαρχει σε καμια στιγμη καποιο ειδικο γεγονος για να 
+αλλαξει την ποη της εκτελεσης (πιο ειδικα οι τιμες burst των διεργασιων δεν θα διαφερουν καθως ολες τους θα 
+χρησιμοποιουν ολο το timeslice που τους δινεται). Οσον αφορα την δικαιοσυνη πραγματι ο αλγορυθμος που 
+χρησιμοποιοει το goodness ειναι εμφανως πιο "δικαιος" καθως δεν αφηνει για "πολυ ωρα" καποια διεργασια χωρις
+αυτη να παρει τον επεξεργαστη ακομα και αν εχει μεγαλ τιμη burst ( αυτο συγκεκριμενα παρατηρειται πιο ευκολα
+σε complex profiles απο το γεγονος οτι δινεται "μεριδιο του επεξεργαστη" και στις υπολογιστικες διεργασιες 
+παρολο που αυτες θα εχουν μεγαλυτερο burst απο τις interactive). 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
